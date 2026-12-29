@@ -1,0 +1,15 @@
+[Service]
+Environment=NVM_DIR=%h/.nvm
+ExecStartPre=git pull
+ExecStartPre=/bin/bash -c "source $NVM_DIR/nvm.sh && pnpm install"
+ExecStart=/bin/bash -c "source $NVM_DIR/nvm.sh && pnpm run build"
+WorkingDirectory=%h/llm/deepseek-harness
+Restart=on-failure
+Type=oneshot
+
+[Install]
+WantedBy=default.target
+
+[Unit]
+Description=DeepSeek Harness Service
+After=network.target

@@ -1,13 +1,27 @@
 # LLM Start
 
 ## 概要
+
 このリポジトリは、Open WebUIを使用してローカルでLLM（大規模言語モデル）を実行するためのセットアップガイドを提供しています。以下の手順に従って、環境を構築してください。
 
 ## セットアップ手順
 
 ## 必要なツールのインストール
 
+### DeepSeek Harnessのインストール
+
+systemdを使用してDeepSeek Harnessをセットアップするには、以下のコマンドを実行してください。
+
+```bash
+mkdir -p ~/.config/systemd/user/
+cp systemd/deepseek-harness{,-update}.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user start deepseek-harness-update.service
+systemctl --user start deepseek-harness.service
+```
+
 ### UVとOllamaのインストール
+
 まず、UVをインストールして、Open WebUIをセットアップします。以下のコマンドを実行してください。
 
 ```bash
